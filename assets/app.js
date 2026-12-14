@@ -10,66 +10,10 @@ const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" 
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-/* Entregador cruza a tela sozinho e revela a logo atrás dele */
-const hero = $("#inicio"), header = $("#top"), palco = $(".palco"), moto = $("#moto"), surge = $(".surge");
-const brilho = $(".brilho"), aura = $(".aura"), ctx = moto.getContext("2d");
-const QUADROS = 12, DURACAO = 5000, quadros = [];
-const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const limita = v => Math.min(1, Math.max(0, v));
-const trecho = (p, a, b) => limita((p - a) / (b - a));
-let atual = semMovimento ? 1 : 0, ultimo = null, antes = 0, iniciado = false;
-
-function desenharMoto(i) {
-  const img = quadros[i] || quadros.find(Boolean);
-  if (!img || img === ultimo) return;
-  ultimo = img;
-  ctx.clearRect(0, 0, 640, 640);
-  ctx.drawImage(img, 0, 0, 640, 640);
-}
-function cena(p) {
-  const W = palco.clientWidth, S = moto.offsetWidth, L = surge.offsetWidth;
-  const t = trecho(p, 0, .72);
-  /* Mais rápido nas pontas e um pouco mais lento ao passar pelo centro */
-  const fora = W / 2 + S * .66, x = -fora + 2 * fora * (t + .055 * Math.sin(2 * Math.PI * t));
-  const pulo = Math.sin(p * 120) * 3, giro = Math.sin(p * 70) * .8;
-  moto.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${pulo.toFixed(1)}px)) rotate(${giro.toFixed(2)}deg)`;
-  brilho.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), -50%) scale(${(1 + Math.sin(p * 46) * .05).toFixed(3)})`;
-  moto.style.visibility = brilho.style.visibility = t >= 1 ? "hidden" : "visible";
-  const revela = (x + L / 2) / L * 100, v = trecho(p, .6, .88), onda = Math.sin(Math.PI * v);
-  surge.style.setProperty("--m", `${Math.max(-5, Math.min(130, revela)).toFixed(1)}%`);
-  surge.style.transform = `translate(-50%, -50%) scale(${(1 + onda * .06).toFixed(3)})`;
-  aura.style.opacity = (limita((revela - 20) / 70) * (.55 + onda * .45)).toFixed(3);
-  aura.style.transform = `translate(-50%, -50%) scale(${(1 + onda * .14).toFixed(3)})`;
-  const n = Math.floor(p * 130) % (QUADROS * 2 - 2);
-  desenharMoto(n < QUADROS ? n : QUADROS * 2 - 2 - n);
-  hero.style.setProperty("--p", p.toFixed(4));
-  hero.classList.toggle("final", p > .76);
-}
-function animar(agora) {
-  /* Passo limitado: se a aba estiver em segundo plano, a cena continua de onde parou */
-  const passo = Math.min(50, agora - (antes || agora));
-  antes = agora;
-  atual = limita(atual + passo / DURACAO);
-  cena(atual);
-  if (atual < 1) requestAnimationFrame(animar);
-}
-function iniciar() {
-  if (iniciado || semMovimento) return;
-  iniciado = true;
-  requestAnimationFrame(animar);
-}
+/* Barra superior depois do início */
+const hero = $("#inicio"), header = $("#top");
 const onScroll = () => header.classList.toggle("show", scrollY > hero.offsetHeight * .7);
-let prontos = 0;
-for (let i = 0; i < QUADROS && !semMovimento; i++) {
-  const img = new Image();
-  img.onload = () => { quadros[i] = img; if (++prontos === QUADROS) iniciar(); };
-  img.onerror = () => { if (++prontos === QUADROS) iniciar(); };
-  img.src = `assets/moto/m${String(i).padStart(2, "0")}.webp`;
-}
-setTimeout(iniciar, 2500);
 addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", () => { cena(atual); onScroll(); });
-cena(atual);
 onScroll();
 
 /* Aberto ou fechado, sempre no horário de Maringá */
