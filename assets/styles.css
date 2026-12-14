@@ -122,7 +122,8 @@ address { font-style: normal; margin: 16px 0; }
 .tour-link:hover { text-decoration: underline; }
 
 footer { background: #0d0a09; color: var(--muted); padding: 22px 0 92px; font-size: .88rem; }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+footer .dev { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); text-decoration: none; } footer .dev img { width: 150px; height: auto; } footer .dev:hover img { opacity: .85; }
 
 #cart-fab { position: fixed; z-index: 30; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); min-height: 52px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--wa); color: #fff; font: 700 1rem var(--body); box-shadow: 0 8px 28px rgba(0,0,0,.5); cursor: pointer; }
 #cart-fab[hidden] { display: none; }
