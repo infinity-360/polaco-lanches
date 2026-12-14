@@ -54,6 +54,7 @@ h2 { font-size: clamp(2.3rem, 6vw, 4rem); }
 #premio { padding-block: 72px; background: var(--red-d); }
 .premio { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) { .premio { grid-template-columns: 5fr 6fr; gap: 56px; } }
+.selos { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 20px; } .selos .medalha { margin-bottom: 0; }
 .medalha { display: grid; place-items: center; align-content: center; width: 124px; height: 124px; margin-bottom: 20px; border-radius: 50%; background: var(--mustard); color: var(--ink); text-align: center; box-shadow: 0 0 0 4px var(--red-d), 0 0 0 7px var(--mustard), 0 12px 30px rgba(0,0,0,.4); }
 .medalha span { font-size: 1.5rem; line-height: 1; } .medalha b { font: 400 1.05rem/1.05 var(--display); text-transform: uppercase; }
 .premio-txt { max-width: 54ch; margin: 14px 0 22px; }
