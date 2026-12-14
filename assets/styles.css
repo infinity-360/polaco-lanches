@@ -57,7 +57,7 @@ h2 { font-size: clamp(2.3rem, 6vw, 4rem); }
 .medalha { display: grid; place-items: center; align-content: center; width: 124px; height: 124px; margin-bottom: 20px; border-radius: 50%; background: var(--mustard); color: var(--ink); text-align: center; box-shadow: 0 0 0 4px var(--red-d), 0 0 0 7px var(--mustard), 0 12px 30px rgba(0,0,0,.4); }
 .medalha span { font-size: 1.5rem; line-height: 1; } .medalha b { font: 400 1.05rem/1.05 var(--display); text-transform: uppercase; }
 .premio-txt { max-width: 54ch; margin: 14px 0 22px; }
-.conquistas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
+.conquistas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
 .conquistas li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid var(--mustard); border-radius: 12px; }
 .conquistas b { color: var(--mustard); font: 400 2rem/1 var(--display); }
 .conquistas span { display: flex; flex-direction: column; font-weight: 700; line-height: 1.2; } .conquistas small { font-weight: 400; opacity: .8; }
