@@ -1,0 +1,50 @@
+#: locale=pt
+
+## Action
+
+### URL
+LinkBehaviour_96D48711_98C2_F215_41DD_122E8A6243A8.source = https://pedido.anota.ai/loja/polaco-lanches-sol-nascente-1
+LinkBehaviour_955D17D0_98C7_126B_41D9_FCF7305F4245.source = https://polacolanches.com.br
+LinkBehaviour_96D4FCFB_98C3_37FE_41D6_533436F9730E.source = https://polacolanches.com.br
+LinkBehaviour_96DF4677_98C1_120B_41D0_595AEFFC749A.source = https://search.google.com/local/writereview?placeid=ChIJIyfnh6rb7JQRgELmSSULUm4
+LinkBehaviour_96E159BC_98C2_FE08_41E0_C7428B2FCE99.source = https://wa.me/554430343834
+LinkBehaviour_96D97AD7_98DF_720E_41AE_400CA8BDB7FC.source = https://www.google.com/maps/dir/?api=1&destination=-23.4571001,-51.9103893
+LinkBehaviour_96F6E0D6_98C1_6E04_419F_008572BB3B1C.source = https://www.ifood.com.br/busca?q=polaco%20lanches%20maringa
+LinkBehaviour_96C01950_98C1_3E08_41C2_F889140CE4C2.source = https://www.instagram.com/polacolanchesmga/
+LinkBehaviour_95284E32_98DF_1202_41E2_753B2E839D46.source = tel:+554430343834
+
+## Media
+
+### Title
+panorama_8AC6F5EF_9943_3157_41DD_CFB00FED069C.label = 01-esquina
+panorama_8A8E7F7E_9943_1136_41DA_09ACF39172DA.label = 02-fachada-mesas
+panorama_8A91B8C9_9943_7F5A_41D2_0361B61BE05B.label = 03-fachada-frente
+panorama_8A86C954_9941_114B_41D8_6121A784334E.label = 04-banheiros
+panorama_8A98E3B1_9942_F1CA_41C3_D7DCCAADC83A.label = 05-salao
+panorama_8A81377F_9941_1135_41E1_73AD7A3054B3.label = 06-caixa
+panorama_8A8820B8_994F_2F3C_4182_01FB02290F8B.label = 07-cozinha-chapa
+panorama_8A806CBD_994F_3734_41E2_0B6F6E164B98.label = 08-cozinha-pao
+panorama_8A8761C4_994F_1154_41DE_10B4E971A076.label = 09-cozinha-balcao
+panorama_8A897CE8_994F_775C_41C2_3E2115F8BB7A.label = 10-expedicao
+panorama_8AA713D8_9941_317B_41AD_523B5A9442CD.label = 11-balcao-bebidas
+panorama_8143A031_9943_2ECB_41C5_5A03232596F5.label = 12-drone
+
+## Skin
+
+### Image
+Image_949EB423_98C3_1620_41C9_EA729DCC3383.url = skin/Image_949EB423_98C3_1620_41C9_EA729DCC3383_pt.png
+Image_952D1A0D_98DF_1200_41CD_E549BDF748C6.url = skin/Image_952D1A0D_98DF_1200_41CD_E549BDF748C6_pt.png
+Image_9538167F_98C1_1211_41CB_9EF6807990BE.url = skin/Image_9538167F_98C1_1211_41CB_9EF6807990BE_pt.png
+Image_960D61A4_98C3_2E09_41DE_47DB316EF754.url = skin/Image_960D61A4_98C3_2E09_41DE_47DB316EF754_pt.png
+Image_960EEEB8_98C1_F205_413A_BE500B146390.url = skin/Image_960EEEB8_98C1_F205_413A_BE500B146390_pt.png
+Image_9687FE1B_98C3_120A_41D7_486DE58BD099.url = skin/Image_9687FE1B_98C3_120A_41D7_486DE58BD099_pt.png
+Image_96CAB367_98DE_F20E_41B4_C7FBD53918AC.url = skin/Image_96CAB367_98DE_F20E_41B4_C7FBD53918AC_pt.png
+Image_96DB901B_98C1_2E0E_41DD_AF758D3C28DB.url = skin/Image_96DB901B_98C1_2E0E_41DD_AF758D3C28DB_pt.png
+Image_96DC089E_98C1_3E05_41A2_890F55D36FCF.url = skin/Image_96DC089E_98C1_3E05_41A2_890F55D36FCF_pt.png
+
+## Tour
+
+### Description
+
+### Title
+tour.name = Polaco Lanches - Tour Virtual

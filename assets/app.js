@@ -1,7 +1,7 @@
 // Links de pedido: troque IFOOD pelo link direto da loja quando tiver.
 const WHATSAPP = "554430343834";
 const IFOOD = "https://www.ifood.com.br/busca?q=polaco%20lanches%20maringa";
-const TOUR = "tour.html?embed=1";
+const TOUR = "tour360/index.htm";
 const MAP = "https://www.google.com/maps?q=Polaco%20Lanches%20Sol%20Nascente%20Maring%C3%A1&ll=-23.4571001,-51.9103893&z=17&output=embed";
 
 const $ = (s, el = document) => el.querySelector(s);
