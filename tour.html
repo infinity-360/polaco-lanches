@@ -107,7 +107,7 @@ let spinning = !reduce;
 const first = SCENES.some(s => s.id === params.get("cena")) ? params.get("cena") : "03-calcada";
 
 const scenes = Object.fromEntries(SCENES.map(s => [s.id, {
-  title: s.name, type: "equirectangular", panorama: `tour/pano/${s.id}.jpg`, yaw: s.yaw, pitch: 0, hfov: innerWidth < 700 ? 100 : 105,
+  title: s.name, type: "equirectangular", panorama: `tour/pano/${s.id}.jpg?v=2`, yaw: s.yaw, pitch: 0, hfov: innerWidth < 700 ? 100 : 105,
   hotSpots: s.spots.map(([sceneId, text, yaw, pitch]) => ({ type: "scene", sceneId, yaw, pitch, cssClass: "hs", createTooltipFunc: label, createTooltipArgs: text })),
 }]));
 
@@ -117,7 +117,7 @@ const viewer = pannellum.viewer("pano", {
 });
 
 const strip = document.getElementById("strip");
-strip.innerHTML = SCENES.map(s => `<button type="button" data-id="${s.id}"><img src="tour/thumb/${s.id}.jpg" alt="" width="320" height="160" loading="lazy"><span>${s.name}</span></button>`).join("");
+strip.innerHTML = SCENES.map(s => `<button type="button" data-id="${s.id}"><img src="tour/thumb/${s.id}.jpg?v=2" alt="" width="320" height="160" loading="lazy"><span>${s.name}</span></button>`).join("");
 strip.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.id); });
 function go(id) { if (id !== viewer.getScene()) viewer.loadScene(id); }
 function step(d) { const i = SCENES.findIndex(s => s.id === viewer.getScene()); go(SCENES[(i + d + SCENES.length) % SCENES.length].id); }
