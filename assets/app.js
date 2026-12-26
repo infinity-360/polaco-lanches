@@ -1,5 +1,6 @@
 // Links de pedido: troque IFOOD pelo link direto da loja quando tiver.
 const WHATSAPP = "554430343834";
+const ANOTA = "https://pedido.anota.ai/loja/polaco-lanches-sol-nascente-1";
 const IFOOD = "https://www.ifood.com.br/busca?q=polaco%20lanches%20maringa";
 const TOUR = "tour360/index.htm";
 const MAP = "https://www.google.com/maps?q=Polaco%20Lanches%20Sol%20Nascente%20Maring%C3%A1&ll=-23.4571001,-51.9103893&z=17&output=embed";
@@ -38,12 +39,11 @@ setInterval(renderStatus, 60000);
 
 /* Cardápio */
 const tabs = $("#tabs"), items = $("#items");
-const cart = new Map();
 tabs.innerHTML = MENU.map((c, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === 0}">${esc(c.cat)}</button>`).join("");
 
 function renderCat(i) {
   $$("button", tabs).forEach((b, n) => b.setAttribute("aria-selected", n === i));
-  items.innerHTML = MENU[i].items.map(([name, desc, price, old, img], n) => `
+  items.innerHTML = MENU[i].items.map(([name, desc, price, old, img]) => `
     <article class="item">
       ${img ? `<img src="assets/produtos/${img}" alt="${esc(name)}" width="92" height="92" loading="lazy">` : `<div class="noimg" aria-hidden="true">P</div>`}
       <div>
@@ -51,7 +51,10 @@ function renderCat(i) {
         <p>${esc(desc)}</p>
         <div class="buy">
           <span class="price">${old ? `<s>${brl(old)}</s>` : ""}${brl(price)}</span>
-          <button class="add" type="button" data-id="${i}-${n}" aria-label="Adicionar ${esc(name)}">Adicionar</button>
+          <span class="order">
+            <a class="add anota" href="${ANOTA}" target="_blank" rel="noopener" aria-label="Pedir ${esc(name)} no Anota AI">Anota AI</a>
+            <a class="add" href="${IFOOD}" target="_blank" rel="noopener" aria-label="Pedir ${esc(name)} no iFood">iFood</a>
+          </span>
         </div>
       </div>
     </article>`).join("");
@@ -64,58 +67,10 @@ tabs.addEventListener("click", e => {
   const top = $(".tabs-bar").getBoundingClientRect().top;
   if (top <= 66) scrollTo({ top: scrollY + items.getBoundingClientRect().top - 130 });
 });
-items.addEventListener("click", e => {
-  const b = e.target.closest(".add"); if (!b) return;
-  change(b.dataset.id, 1);
-  b.textContent = "Adicionado ✓";
-  setTimeout(() => { if (b.isConnected) b.textContent = "Adicionar"; }, 900);
-});
-
-/* Pedido */
-const itemOf = id => { const [c, n] = id.split("-").map(Number); return MENU[c].items[n]; };
-const total = () => [...cart].reduce((s, [id, q]) => s + itemOf(id)[2] * q, 0);
-function change(id, d) {
-  const q = (cart.get(id) || 0) + d;
-  if (q > 0) cart.set(id, q); else cart.delete(id);
-  renderCart();
-}
-function renderCart() {
-  const count = [...cart.values()].reduce((a, b) => a + b, 0);
-  $("#cart-fab").hidden = !count;
-  $("#fab-count").textContent = count;
-  $("#fab-total").textContent = brl(total());
-  $("#cart-total").textContent = brl(total());
-  $("#cart-list").innerHTML = [...cart].map(([id, q]) => {
-    const it = itemOf(id);
-    return `<li><span>${esc(it[0])}<br><b>${brl(it[2] * q)}</b></span>
-      <span class="qty"><button type="button" data-d="-1" data-id="${id}" aria-label="Remover um">−</button>${q}<button type="button" data-d="1" data-id="${id}" aria-label="Adicionar um">+</button></span></li>`;
-  }).join("");
-  if (!count && dialog.open) dialog.close();
-}
-const dialog = $("#cart");
-$("#cart-fab").addEventListener("click", () => dialog.showModal());
-dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-$("#cart-list").addEventListener("click", e => {
-  const b = e.target.closest("[data-d]"); if (b) change(b.dataset.id, +b.dataset.d);
-});
-const mode = () => $("input[name=mode]:checked").value;
-$$("input[name=mode]").forEach(r => r.addEventListener("change", () => { $("#addr-wrap").hidden = mode() !== "Entrega"; }));
-
-$("#send").addEventListener("click", () => {
-  const name = $("#c-name"), addr = $("#c-addr");
-  const missing = [name, ...(mode() === "Entrega" ? [addr] : [])].filter(f => !f.value.trim());
-  [name, addr].forEach(f => f.classList.toggle("err", missing.includes(f)));
-  if (missing.length) { missing[0].focus(); return; }
-  const lines = [...cart].map(([id, q]) => { const it = itemOf(id); return `${q}x ${it[0]} (${brl(it[2] * q)})`; });
-  const msg = ["Olá! Quero fazer um pedido:", "", ...lines, "", `Subtotal: ${brl(total())}`, `Nome: ${name.value.trim()}`, `Recebimento: ${mode()}`,
-    ...(mode() === "Entrega" ? [`Endereço: ${addr.value.trim()}`] : []), `Pagamento: ${$("#c-pay").value}`,
-    ...($("#c-obs").value.trim() ? [`Observações: ${$("#c-obs").value.trim()}`] : [])].join("\n");
-  window.open(waLink(msg), "_blank", "noopener");
-});
-
 /* Links, tour 360° e mapa */
+$("#anota").href = ANOTA;
 $("#ifood").href = IFOOD;
-$$("[data-wa]").forEach(a => { a.href = waLink("Olá! Vim pelo site e quero fazer um pedido."); a.target = "_blank"; a.rel = "noopener"; });
+$$("[data-wa]").forEach(a => { a.href = waLink("Olá! Vim pelo site e tenho uma dúvida."); a.target = "_blank"; a.rel = "noopener"; });
 const viewer = $("#viewer");
 viewer.src = TOUR;
 $$(".switch button").forEach(b => b.addEventListener("click", () => {

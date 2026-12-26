@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Polaco Lanches | Dogão e lanches no Sol Nascente, Maringá</title>
-<meta name="description" content="Polaco Lanches, no Jardim Sol Nascente em Maringá. Veja o cardápio de dogões, lanches e porções e peça pelo Anota AI, iFood ou WhatsApp.">
+<meta name="description" content="Polaco Lanches, no Jardim Sol Nascente em Maringá. Veja o cardápio de dogões, lanches e porções e peça pelo Anota AI ou iFood.">
 <meta name="theme-color" content="#14100e">
 <meta property="og:title" content="Polaco Lanches | Maringá">
-<meta property="og:description" content="Dogões, lanches e porções no Sol Nascente. Peça pelo Anota AI, iFood ou WhatsApp.">
+<meta property="og:description" content="Dogões, lanches e porções no Sol Nascente. Peça pelo Anota AI ou iFood.">
 <meta property="og:image" content="https://polacolanches.com.br/assets/img/logo.jpg">
 <meta property="og:url" content="https://polacolanches.com.br/">
 <link rel="canonical" href="https://polacolanches.com.br/">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=9">
+<link rel="stylesheet" href="assets/styles.css?v=10">
 <link rel="preload" as="image" href="assets/img/fundo-lanche.webp" type="image/webp" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/img/fundo-lanche-m.webp" type="image/webp" media="(max-aspect-ratio: 1/1)">
 <script type="application/ld+json">
@@ -83,7 +83,7 @@
     <div class="wrap">
       <p class="eyebrow">Cardápio</p>
       <h2>Escolha o seu</h2>
-      <p class="lead">Adicione os itens e envie o pedido pronto pelo WhatsApp, ou peça direto no Anota AI.</p>
+      <p class="lead">Gostou de algum? Os pedidos são feitos exclusivamente pelo Anota AI ou pelo iFood.</p>
     </div>
     <div class="tabs-bar"><div class="tabs wrap" id="tabs" role="tablist" aria-label="Categorias do cardápio"></div></div>
     <div class="wrap">
@@ -95,9 +95,9 @@
   <section id="pedir" class="clear">
     <div class="wrap">
       <p class="eyebrow">Peça do seu jeito</p>
-      <h2>Três formas de pedir</h2>
+      <h2>Faça seu pedido</h2>
       <div class="channels">
-        <a class="channel" href="https://pedido.anota.ai/loja/polaco-lanches-sol-nascente-1" target="_blank" rel="noopener">
+        <a class="channel" id="anota" target="_blank" rel="noopener">
           <span class="tag" style="--c:#2f80ed">Anota AI</span>
           <h3>Cardápio digital</h3>
           <p>Monte o pedido, acompanhe a entrega e pague por Pix online, dinheiro ou cartão.</p>
@@ -111,9 +111,9 @@
         </a>
         <a class="channel" data-wa href="#">
           <span class="tag" style="--c:#1faa59">WhatsApp</span>
-          <h3>Fale com a loja</h3>
-          <p>Mande seu pedido direto para o nosso atendimento: (44) 3034-3834.</p>
-          <b>Chamar no WhatsApp →</b>
+          <h3>Ficou com dúvida?</h3>
+          <p>Fale com a gente no (44) 3034-3834. Este canal é só para dúvidas, não recebemos pedidos por aqui.</p>
+          <b>Tirar dúvidas no WhatsApp →</b>
         </a>
       </div>
     </div>
@@ -154,35 +154,7 @@
   <div class="wrap"><span>© <span id="year"></span> Polaco Lanches · Maringá, Paraná</span><a class="dev" href="https://infinityview360.com.br/" target="_blank" rel="noopener">Desenvolvido por: <img src="assets/img/infinity360.webp" alt="Infinity 360" width="517" height="97" loading="lazy"></a></div>
 </footer>
 
-<button id="cart-fab" type="button" hidden><span id="fab-count">0</span> Ver pedido <b id="fab-total"></b></button>
-
-<dialog id="cart" aria-labelledby="cart-title">
-  <form method="dialog" class="cart-head">
-    <h2 id="cart-title">Seu pedido</h2>
-    <button aria-label="Fechar">✕</button>
-  </form>
-  <ul id="cart-list"></ul>
-  <div class="cart-form">
-    <label>Nome<input id="c-name" autocomplete="name"></label>
-    <fieldset>
-      <legend>Como vai receber?</legend>
-      <label><input type="radio" name="mode" value="Entrega" checked> Entrega</label>
-      <label><input type="radio" name="mode" value="Retirada"> Retirada</label>
-    </fieldset>
-    <label id="addr-wrap">Endereço de entrega<input id="c-addr" autocomplete="street-address"></label>
-    <label>Pagamento
-      <select id="c-pay"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
-    </label>
-    <label>Observações<input id="c-obs" placeholder="Ex.: sem tomate"></label>
-  </div>
-  <div class="cart-foot">
-    <p>Subtotal <b id="cart-total"></b></p>
-    <small>A taxa de entrega é confirmada pela loja.</small>
-    <button id="send" type="button" class="btn btn-wa">Enviar pelo WhatsApp</button>
-  </div>
-</dialog>
-
 <script src="assets/menu-data.js?v=9"></script>
-<script src="assets/app.js?v=10"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>
